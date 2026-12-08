@@ -1,0 +1,16 @@
+Rekap stok Dapur Bu Sari,,,,,,,,,,,,
+Tanggal acuan,,11/30/2026,,,,,,,,,,
+,,,,,,,,,,,,
+Kode,Nama barang,Total masuk,Total keluar,Stok akhir,ROP,Status (Aman/Pesan/Habis),Penjualan 14 hari,Rata-rata harian (14 hari),Days of supply (hari),Tanggal terakhir terjual,Slow-moving (Ya/Tidak),Nilai persediaan (Rp)
+K01,Keripik Singkong Balado 200 g,560,561,79,40,Aman,157,11.21,7.0,11/30/2026,Tidak,"Rp948,000"
+K02,Keripik Pisang Cokelat 200 g,360,351,69,30,Aman,84,6.00,11.5,11/30/2026,Tidak,"Rp966,000"
+K03,Keripik Tempe 150 g,40,79,31,20,Aman,0,0.00,,11/7/2026,Ya,"Rp310,000"
+K04,Basreng Pedas 150 g,540,596,34,45,Pesan,137,9.79,3.5,11/30/2026,Tidak,"Rp306,000"
+K05,Makaroni Pedas 200 g,700,677,123,50,Aman,142,10.14,12.1,11/30/2026,Tidak,"Rp984,000"
+F01,Dimsum Ayam isi 10,270,318,2,30,Pesan,83,5.93,0.3,11/30/2026,Tidak,"Rp44,000"
+F02,Risoles Mayo isi 6,180,220,0,20,Habis,35,2.50,0.0,11/24/2026,Tidak,Rp0
+F03,Nugget Sayur 500 g,90,124,6,15,Pesan,29,2.07,2.9,11/30/2026,Tidak,"Rp168,000"
+F04,Bakso Sapi isi 25,180,183,27,15,Aman,48,3.43,7.9,11/30/2026,Tidak,"Rp945,000"
+F05,Pempek Kapal Selam isi 5,180,173,42,15,Aman,46,3.29,12.8,11/30/2026,Tidak,"Rp1,050,000"
+,,,,,,,,,,,,
+Catatan: SUMIFS tidak membedakan huruf besar/kecil. Perhatikan baris transaksi dengan kode yang tidak ada di Master_Item.,,,,,,,,,,,,

@@ -1,0 +1,11 @@
+Kode,Nama barang,Kategori,Satuan,Harga beli (Rp),Harga jual (Rp),Lead time (hari),Stok awal (1 Okt),ROP
+K01,Keripik Singkong Balado 200 g,Keripik,pcs,"Rp12,000","Rp18,000",3,80,40
+K02,Keripik Pisang Cokelat 200 g,Keripik,pcs,"Rp14,000","Rp21,000",3,60,30
+K03,Keripik Tempe 150 g,Keripik,pcs,"Rp10,000","Rp15,000",4,70,20
+K04,Basreng Pedas 150 g,Keripik,pcs,"Rp9,000","Rp14,000",3,90,45
+K05,Makaroni Pedas 200 g,Keripik,pcs,"Rp8,000","Rp12,000",3,100,50
+F01,Dimsum Ayam isi 10,Frozen,pak,"Rp22,000","Rp32,000",5,50,30
+F02,Risoles Mayo isi 6,Frozen,pak,"Rp18,000","Rp27,000",4,40,20
+F03,Nugget Sayur 500 g,Frozen,pak,"Rp28,000","Rp40,000",5,40,15
+F04,Bakso Sapi isi 25,Frozen,pak,"Rp35,000","Rp50,000",5,30,15
+F05,Pempek Kapal Selam isi 5,Frozen,pak,"Rp25,000","Rp36,000",4,35,15
