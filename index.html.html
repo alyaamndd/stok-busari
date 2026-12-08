@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Asisten Stok Bu Sari</title>
+<style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0F766E">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+:root{color-scheme:light;--bg:#F4F6F8;--surface:#FFFFFF;--surface-2:#EEF2F5;--text:#1B2430;--muted:#5F6B79;--border:#E3E8EE;--primary:#0F766E;--primary-2:#115E59;--on-primary:#FFFFFF;--primary-soft:#D7F0EC;--shadow:0 1px 2px #1b24300f,0 8px 24px #1b243012;--Darurat:#E57373;--Waspada:#FFD54F;--Aman:#81C784;--Slow-moving:#B0BEC5;--aksen:#64B5F6;--on-status:#14202B}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0E1318;--surface:#161D25;--surface-2:#1E2731;--text:#E8EDF2;--muted:#93A0AE;--border:#263240;--primary:#2DD4BF;--primary-2:#5EEAD4;--on-primary:#062925;--primary-soft:#123A37;--shadow:0 1px 2px #0006,0 8px 24px #0004}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:calc(8px + env(safe-area-inset-top)) 16px 8px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px)}
+header strong{display:block;font-size:17px}
+main,#pesan{max-width:560px;margin:auto;padding:0 16px}
+main{animation:masuk .2s}
+@keyframes masuk{from{opacity:0;transform:translateY(8px)}}
+h1{font-size:23px;margin:16px 0}h2{font-size:17px;margin:0 0 4px}main>h2{margin:24px 0 8px}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button,input,.btn{font:inherit;min-height:44px;color:inherit}
+button,.btn{cursor:pointer;border:0;transition:transform .15s}button:active,.btn:active{transform:scale(.96)}
+:focus-visible{outline:3px solid var(--aksen);outline-offset:2px}
+.card{display:block;background:var(--surface);border-radius:16px;box-shadow:var(--shadow);padding:16px;margin:12px 0;overflow-wrap:anywhere}
+.btn{display:inline-flex;align-items:center;background:var(--primary);color:var(--on-primary);border-radius:12px;padding:8px 16px;margin:4px 8px 4px 0;font-weight:600;text-decoration:none}
+.ikon{background:var(--surface-2);border-radius:12px;width:44px;display:grid;place-items:center}
+.muted{color:var(--muted);font-size:13px}
+.label{font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.angka{display:block;font-size:30px;font-weight:700;font-variant-numeric:tabular-nums}
+.hero{background:linear-gradient(135deg,var(--primary),var(--primary-2));color:var(--on-primary);padding:24px}.hero h1{margin:8px 0 24px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid .card{margin:0;border-radius:12px}
+.s{background:color-mix(in srgb,var(--c) 14%,var(--surface))}
+.bulat{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--c,var(--primary-soft));color:var(--c,var(--text))}
+.s .bulat{color:var(--on-status)}
+.badge,.pil{display:inline-flex;align-items:center;gap:4px;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:600;background:color-mix(in srgb,var(--c) 28%,var(--surface));white-space:nowrap}.badge svg{width:14px;height:14px}
+.item{width:100%;text-align:left}
+.baris{display:flex;align-items:center;justify-content:space-between;gap:12px;border-left:5px solid var(--c)}
+.tiga{display:grid;grid-template-columns:repeat(3,1fr);margin:8px 0;font-variant-numeric:tabular-nums}.tiga b{display:block;font-size:18px}
+.bar{display:block;height:6px;border-radius:9px;background:var(--surface-2);overflow:hidden}.bar i{display:block;height:100%;background:var(--primary)}.bar i.kurang{background:var(--Darurat)}
+.cari{display:flex;align-items:center;gap:8px;background:var(--surface);border-radius:99px;padding:0 16px;box-shadow:var(--shadow)}.cari input{border:0;background:none;width:100%}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0}.chips button{flex:none;border-radius:99px;padding:0 16px;background:var(--surface-2)}.chips [aria-pressed=true]{background:var(--c,var(--primary));color:var(--on-status);font-weight:700}.chips .semua[aria-pressed=true]{color:var(--on-primary)}
+input[type=file]{display:block;width:100%;padding:8px 0}summary{min-height:44px}
+nav{position:fixed;z-index:5;inset:auto 0 0;display:flex;background:var(--surface);box-shadow:var(--shadow);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+nav a,nav button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;background:none;color:var(--muted);text-decoration:none;border-radius:99px;padding:4px 0}
+nav .on{background:var(--primary-soft);color:var(--text);font-weight:700}
+dialog{margin:auto auto 0;width:100%;max-width:560px;max-height:88vh;border:0;border-radius:24px 24px 0 0;padding:16px 16px calc(24px + env(safe-area-inset-bottom));background:var(--surface);color:var(--text);overflow:auto}
+dialog[open]{animation:naik .22s ease-out}@keyframes naik{from{transform:translateY(100%)}}dialog::backdrop{background:#0008}
+.chart{position:relative;height:220px}.tengah{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none}
+.skel{height:96px;border-radius:16px;margin:12px 0;background:linear-gradient(90deg,var(--surface-2) 30%,var(--surface),var(--surface-2) 70%) 0/200% 100%;animation:kilau 1.2s linear infinite}@keyframes kilau{to{background-position:-200%}}
+.kosong{text-align:center}.kosong>svg{width:72px;height:72px;color:var(--primary);display:block;margin:8px auto}
+.scroll{overflow-x:auto}table{border-collapse:collapse;font-size:12px}td{border-bottom:1px solid var(--border);padding:6px 8px;white-space:nowrap}
+:root{--kA:var(--primary);--kB:#64B5F6;--kC:#B0BEC5}
+.segmen{display:flex;gap:4px;background:var(--surface-2);border-radius:12px;padding:4px}.segmen button{flex:1;background:none;border-radius:12px;padding:4px;font-size:13px}.segmen [aria-pressed=true]{background:var(--surface);box-shadow:var(--shadow);font-weight:700}
+.kelas{display:inline-block;min-width:28px;text-align:center;border-radius:99px;font-weight:700;background:var(--kB);color:var(--on-status)}.kA{background:var(--kA);color:var(--on-primary)}.kC{background:var(--kC)}
+.peringkat{overflow:auto;max-height:60vh;padding:0}.peringkat th{position:sticky;top:0;background:var(--surface-2);padding:10px 8px;white-space:nowrap;text-align:left}.peringkat td button{background:none;padding:0;font-weight:700}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+select{font:inherit;min-height:44px;width:100%;border:0;border-radius:12px;padding:8px;background:var(--surface);color:var(--text);box-shadow:var(--shadow)}
+@media print{:root{color-scheme:light;--bg:#fff;--surface:#fff;--surface-2:#eee;--text:#000;--muted:#333}header,nav,#pesan,dialog,.sembunyi{display:none!important}body{padding:0}.card{box-shadow:none}.peringkat{max-height:none;overflow:visible}.peringkat td{white-space:normal}.peringkat th{position:static;white-space:normal}table{width:100%;font-size:10px}canvas{max-width:100%!important}tr,.chart{break-inside:avoid}}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/4.2.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/5.0.9/jspdf.plugin.autotable.min.js"></script>
+</head>
+<body>
+<header><div><strong>Asisten Stok Bu Sari</strong><span class="muted" id="sub">Memuat…</span></div><button class="ikon" data-aksi="muat" aria-label="Muat ulang data" id="reload"></button></header>
+<div id="pesan" aria-live="polite"></div>
+<main id="isi"></main>
+<nav id="nav" aria-label="Navigasi utama"></nav>
+<dialog id="sheet"></dialog>
+<script>
+"use strict";
+/* ========== KONFIGURASI ========== */
+const URL_MASTER = "";
+const URL_TRANSAKSI = "";
+const URL_STOK = "";
+const FORMAT_TANGGAL = "mdy"; // atau "dmy"
+const HARI_SIKLUS = 7, HARI_SAFETY = 2, HARI_JENDELA = 14;
+const BATAS_A = 80, BATAS_B = 95; // persen kumulatif
+const JENDELA_ABC_DEFAULT = "semua"; // "semua", 30, atau 14
+const DASAR_ABC_DEFAULT = "laba"; // "laba", "pendapatan", atau "qty"
+const KUNCI_SIMPAN = "stokBuSari.v1";
+
+/* ========== PARSER (fungsi murni) ========== */
+const BULAN = {jan:1,feb:2,mar:3,apr:4,may:5,mei:5,jun:6,jul:7,aug:8,agu:8,agt:8,sep:9,oct:10,okt:10,nov:11,dec:12,des:12};
+// Tanggal disimpan sebagai nomor hari (UTC) agar bebas dari pergeseran zona waktu.
+function buatHari(y, m, d) {
+  const t = new Date(Date.UTC(y, m - 1, d));
+  return t.getUTCFullYear() === y && t.getUTCMonth() === m - 1 && t.getUTCDate() === d ? t.getTime() / 864e5 : null;
+}
+const iso = h => h == null ? null : new Date(h * 864e5).toISOString().slice(0, 10);
+function parseTanggal(v) {
+  const s = String(v ?? "").trim();
+  const bln = n => BULAN[n.slice(0, 3).toLowerCase()];
+  let x;
+  if ((x = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/))) return buatHari(+x[1], +x[2], +x[3]);
+  if ((x = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/)))
+    return FORMAT_TANGGAL === "dmy" ? buatHari(+x[3], +x[2], +x[1]) : buatHari(+x[3], +x[1], +x[2]);
+  if ((x = s.match(/^(\d{1,2})[ -]([A-Za-z]+)[ -](\d{4})$/))) return bln(x[2]) ? buatHari(+x[3], bln(x[2]), +x[1]) : null;
+  if ((x = s.match(/^([A-Za-z]+) (\d{1,2}),? (\d{4})$/))) return bln(x[1]) ? buatHari(+x[3], bln(x[1]), +x[2]) : null;
+  return null;
+}
+function parseAngka(v) {
+  const s = String(v ?? "").replace(/rp|\s|,/gi, "");
+  return /^-?\d+$/.test(s) ? Number(s) : null;
+}
+const teks = v => String(v ?? "").trim();
+const barisData = rows => rows.slice(1).filter(r => r.some(c => teks(c)));
+function bacaMaster(r) {
+  return {kode: teks(r[0]).toUpperCase(), nama: teks(r[1]), kategori: teks(r[2]), satuan: teks(r[3]),
+    hargaBeli: parseAngka(r[4]), hargaJual: parseAngka(r[5]), leadTime: parseAngka(r[6]), stokAwal: parseAngka(r[7]), rop: parseAngka(r[8])};
+}
+function bacaTransaksi(r) {
+  const j = teks(r[2]).toLowerCase();
+  return {tanggal: parseTanggal(r[0]), kode: teks(r[1]).toUpperCase(), jenis: j === "masuk" ? "Masuk" : j === "keluar" ? "Keluar" : null, qty: parseAngka(r[3]), referensi: teks(r[4])};
+}
+
+/* ========== PERHITUNGAN (fungsi murni, tanpa DOM) ========== */
+function hitung({master, transaksi, stok}) {
+  const dilewati = {};
+  const lewati = (alasan, no, r) => {
+    const d = dilewati[alasan] ||= {jumlah: 0, contoh: []};
+    d.jumlah++;
+    if (d.contoh.length < 3) d.contoh.push(`Baris ${no}: ${r.join(" | ")}`);
+  };
+  const peta = new Map();
+  master.forEach((r, i) => {
+    if (!i || !r.some(c => teks(c))) return;
+    const m = bacaMaster(r);
+    if (!m.kode || peta.has(m.kode)) return lewati("Master: kode kosong atau ganda", i + 1, r);
+    if ([m.hargaBeli, m.leadTime, m.stokAwal].includes(null)) return lewati("Master: angka tidak valid", i + 1, r);
+    peta.set(m.kode, {...m, stokAkhir: m.stokAwal, keluar: []});
+  });
+  const valid = [];
+  transaksi.forEach((r, i) => {
+    if (!i || !r.some(c => teks(c))) return;
+    const t = bacaTransaksi(r);
+    const alasan = !peta.has(t.kode) ? "Kode tidak ada di Master" : t.tanggal == null ? "Tanggal tidak valid"
+      : t.qty == null || t.qty < 0 ? "Qty tidak valid" : !t.jenis ? "Jenis bukan Masuk/Keluar" : null;
+    alasan ? lewati(alasan, i + 1, r) : valid.push(t);
+  });
+  const min = valid.reduce((a, t) => Math.min(a, t.tanggal), Infinity);
+  const max = valid.reduce((a, t) => Math.max(a, t.tanggal), -Infinity);
+  let acuan = parseTanggal(stok[1]?.[2]);
+  const acuanCadangan = acuan == null;
+  if (acuanCadangan) {
+    if (!valid.length) throw new Error("Tanggal acuan (Stok C2) kosong dan tidak ada transaksi valid.");
+    acuan = max;
+  }
+  const awal = acuan - HARI_JENDELA + 1;
+  for (const b of peta.values()) { b.keluar = Array(HARI_JENDELA).fill(0); b.terakhirTerjual = null; }
+  for (const t of valid) {
+    if (t.tanggal > acuan) continue;
+    const b = peta.get(t.kode);
+    b.stokAkhir += t.jenis === "Masuk" ? t.qty : -t.qty;
+    if (t.jenis === "Keluar" && t.qty > 0) {
+      if (t.tanggal >= awal) b.keluar[t.tanggal - awal] += t.qty;
+      if (b.terakhirTerjual == null || t.tanggal > b.terakhirTerjual) b.terakhirTerjual = t.tanggal;
+    }
+  }
+  const urut = {Darurat: 0, Waspada: 1, Aman: 2, "Slow-moving": 3};
+  const items = [...peta.values()].map(b => {
+    const jual = b.keluar.reduce((a, n) => a + n, 0), rata = jual / HARI_JENDELA, s = b.stokAkhir;
+    const dos = jual ? s * HARI_JENDELA / jual : null;
+    const status = s <= 0 || (dos != null && dos < b.leadTime) ? "Darurat"
+      : dos != null && dos < b.leadTime + HARI_SIKLUS ? "Waspada" : s > 0 && !jual ? "Slow-moving" : "Aman";
+    const saran = status === "Slow-moving" ? 0 : Math.max(0, Math.ceil(jual * (b.leadTime + HARI_SIKLUS + HARI_SAFETY) / HARI_JENDELA - s));
+    return {...b, penjualan: jual, rata, dos, status, saran, habis: dos == null ? null : acuan + Math.floor(dos),
+      nilai: s * b.hargaBeli, biaya: saran * b.hargaBeli};
+  }).sort((a, b) => urut[a.status] - urut[b.status] || (b.stokAkhir <= 0) - (a.stokAkhir <= 0)
+    || (a.dos ?? Infinity) - (b.dos ?? Infinity) || a.kode.localeCompare(b.kode));
+  const n = s => items.filter(b => b.status === s).length;
+  const total = k => items.reduce((a, b) => a + b[k], 0);
+  return {acuan, acuanCadangan, items, dilewati,
+    ringkasan: {totalSKU: items.length, darurat: n("Darurat"), waspada: n("Waspada"), aman: n("Aman"), slow: n("Slow-moving"), totalNilai: total("nilai"), totalBiayaBelanja: total("biaya")},
+    penjualanHarian: Array.from({length: HARI_JENDELA}, (_, i) => ({tanggal: awal + i, total: items.reduce((a, b) => a + b.keluar[i], 0)})),
+    rentang: valid.length ? [min, max] : null,
+    jumlahBaris: {Master: barisData(master).length, Transaksi: barisData(transaksi).length, Stok: barisData(stok).length}};
+}
+
+// transaksi = baris CSV mentah; hasil = keluaran hitung()
+function hitungABC(transaksi, hasil, jendela = JENDELA_ABC_DEFAULT, dasar = DASAR_ABC_DEFAULT) {
+  const awal = jendela === "semua" ? -Infinity : hasil.acuan - Number(jendela) + 1;
+  const qty = new Map(hasil.items.map(b => [b.kode, 0]));
+  transaksi.slice(1).map(bacaTransaksi).forEach(t => {
+    if (qty.has(t.kode) && t.jenis === "Keluar" && t.qty >= 0 && t.tanggal != null && t.tanggal >= awal && t.tanggal <= hasil.acuan)
+      qty.set(t.kode, qty.get(t.kode) + t.qty);
+  });
+  const items = hasil.items.map(b => {
+    const q = qty.get(b.kode), ada = b.hargaJual != null;
+    const pendapatan = ada ? q * b.hargaJual : 0, hpp = ada ? q * b.hargaBeli : 0, laba = pendapatan - hpp;
+    return {kode: b.kode, nama: b.nama, kategori: b.kategori, qty: q, pendapatan, hpp, laba,
+      marginUnit: ada ? b.hargaJual - b.hargaBeli : null, marginPersen: pendapatan ? laba / pendapatan * 100 : null,
+      nilaiPersediaan: b.nilai, status: b.status};
+  });
+  const nilai = b => b[dasar];
+  items.sort((a, b) => nilai(b) - nilai(a) || a.kode.localeCompare(b.kode));
+  const jumlah = (list, f) => list.reduce((a, b) => a + f(b), 0);
+  const positif = b => Math.max(0, nilai(b));
+  const totalDasar = jumlah(items, positif);
+  let jalan = 0;
+  items.forEach(b => {
+    jalan += positif(b);
+    b.kontribusi = totalDasar ? positif(b) * 100 / totalDasar : 0;
+    b.kumulatif = totalDasar ? jalan * 100 / totalDasar : 0;
+    b.kelas = nilai(b) <= 0 ? "C" : b.kumulatif <= BATAS_A ? "A" : b.kumulatif <= BATAS_B ? "B" : "C";
+  });
+  const totalNilai = jumlah(items, b => b.nilaiPersediaan), totalLabaPositif = jumlah(items, b => Math.max(0, b.laba));
+  const perKelas = {};
+  for (const k of ["A", "B", "C"]) {
+    const l = items.filter(b => b.kelas === k), nilaiPersediaan = jumlah(l, b => b.nilaiPersediaan);
+    perKelas[k] = {jumlah: l.length, persenSKU: items.length ? l.length * 100 / items.length : 0,
+      kontribusi: jumlah(l, b => b.kontribusi), nilaiPersediaan,
+      persenNilai: totalNilai ? nilaiPersediaan * 100 / totalNilai : 0,
+      persenLaba: totalLabaPositif ? jumlah(l, b => Math.max(0, b.laba)) * 100 / totalLabaPositif : 0};
+  }
+  const total = {};
+  for (const k of ["pendapatan", "hpp", "laba", "qty"]) total[k] = jumlah(items, b => b[k]);
+  return {jendela, dasar, items, perKelas, total};
+}
+
+function riwayatHarian(transaksi, hasil) {
+  const kode = new Set(hasil.items.map(b => b.kode));
+  const valid = transaksi.slice(1).map(bacaTransaksi).filter(t => kode.has(t.kode) && t.tanggal != null && t.tanggal <= hasil.acuan && t.qty != null && t.qty >= 0 && t.jenis);
+  const awal = valid.reduce((a, t) => Math.min(a, t.tanggal), hasil.acuan), N = hasil.acuan - awal + 1;
+  const peta = new Map(hasil.items.map(b => [b.kode, {mutasi: Array(N).fill(0), keluar: Array(N).fill(0)}]));
+  valid.forEach(t => {
+    const r = peta.get(t.kode), i = t.tanggal - awal;
+    r.mutasi[i] += t.jenis === "Masuk" ? t.qty : -t.qty;
+    if (t.jenis === "Keluar") r.keluar[i] += t.qty;
+  });
+  hasil.items.forEach(b => {
+    const r = peta.get(b.kode);
+    let s = b.stokAwal;
+    r.stok = r.mutasi.map(m => s += m);
+  });
+  return {awal, N, peta};
+}
+function hitungKPI(transaksi, hasil) {
+  const riw = riwayatHarian(transaksi, hasil), {awal, N, peta} = riw;
+  const abc = hitungABC(transaksi, hasil, "semua");
+  const {pendapatan, hpp, laba} = abc.total;
+  const harian = Array.from({length: N}, (_, i) => ({tanggal: awal + i, nilai: hasil.items.reduce((a, b) => a + Math.max(0, peta.get(b.kode).stok[i]) * b.hargaBeli, 0)}));
+  const rataNilai = harian.reduce((a, d) => a + d.nilai, 0) / N;
+  const putar = rataNilai ? hpp / rataNilai : null;
+  const per = hasil.items.map(b => {
+    const st = peta.get(b.kode).stok;
+    return {kode: b.kode, nama: b.nama, habis: st.filter(v => v <= 0).length, bawahROP: b.rop == null ? 0 : st.filter(v => v <= b.rop).length};
+  });
+  const habis = per.reduce((a, b) => a + b.habis, 0), bawahROP = per.reduce((a, b) => a + b.bawahROP, 0), sel = N * hasil.items.length;
+  const slow = hasil.items.filter(b => b.stokAkhir > 0 && !b.penjualan).reduce((a, b) => a + b.nilai, 0);
+  return {riw, N, awal, pendapatan, hpp, laba, margin: pendapatan ? laba / pendapatan * 100 : null, rataNilai, putar,
+    dio: putar ? N / putar : null, habis, persenHabis: habis * 100 / sel, bawahROP, persenROP: bawahROP * 100 / sel, per, harian,
+    slow, persenSlow: hasil.ringkasan.totalNilai > 0 ? slow * 100 / hasil.ringkasan.totalNilai : null, perKelas: abc.perKelas};
+}
+function replayPeringatan(riw, items) {
+  const kejadian = [];
+  items.forEach(b => {
+    const {stok, keluar} = riw.peta.get(b.kode);
+    const lama = i => b.rop != null && stok[i] > 0 && stok[i] <= b.rop;
+    const sistem = i => {
+      const dari = Math.max(0, i - HARI_JENDELA + 1);
+      const jual = keluar.slice(dari, i + 1).reduce((a, n) => a + n, 0);
+      return stok[i] > 0 && jual > 0 && stok[i] * (i - dari + 1) < (b.leadTime + HARI_SIKLUS) * jual;
+    };
+    const beruntun = (d, aturan) => { let n = 0; while (d - n - 1 >= 0 && aturan(d - n - 1)) n++; return n; };
+    stok.forEach((v, d) => {
+      if (v <= 0 && (d ? stok[d - 1] : b.stokAwal) > 0) {
+        const l = beruntun(d, lama), s = beruntun(d, sistem);
+        kejadian.push({kode: b.kode, nama: b.nama, tanggal: riw.awal + d, leadTime: b.leadTime, lama: l, sistem: s,
+          statusLama: l >= b.leadTime ? "Cukup dini" : "Terlambat", statusSistem: s >= b.leadTime ? "Cukup dini" : "Terlambat"});
+      }
+    });
+  });
+  return kejadian.sort((a, b) => a.tanggal - b.tanggal || a.kode.localeCompare(b.kode));
+}
+function hitungSimulasi(items, {tambah, siklus, safety, pengali}) {
+  const bulat = x => Number(x.toFixed(9));
+  const hasil = items.map(b => {
+    const lt = Math.max(0, b.leadTime + tambah), rata = b.rata * pengali, stok = b.stokAkhir;
+    const dos = rata ? bulat(stok / rata) : null;
+    const status = stok <= 0 || (dos != null && dos < lt) ? "Darurat" : dos != null && dos < lt + siklus ? "Waspada" : stok > 0 && !rata ? "Slow-moving" : "Aman";
+    const jumlah = status === "Slow-moving" ? 0 : Math.max(0, Math.ceil(bulat(rata * (lt + siklus + safety) - stok)));
+    return {kode: b.kode, stok, dos, status, jumlah, biaya: jumlah * b.hargaBeli};
+  });
+  const total = k => hasil.reduce((a, b) => a + b[k], 0), n = s => hasil.filter(b => b.status === s).length;
+  return {items: hasil, total: {unit: total("jumlah"), biaya: total("biaya"), darurat: n("Darurat"), waspada: n("Waspada")}};
+}
+
+// rows = {master, transaksi, stok} mentah. Perhitungan lama dipakai ulang dengan tanggal acuan = akhir minggu.
+function hitungLaporanMingguan(akhirMinggu, rows) {
+  const per = akhir => hitung({...rows, stok: [[], ["", "", iso(akhir)]]});
+  const h = per(akhirMinggu), awal = akhirMinggu - 6;
+  const minggu = hitungABC(rows.transaksi, h, 7, "laba");
+  const awalData = h.rentang ? h.rentang[0] : akhirMinggu;
+  const lalu = awal - 7 >= awalData ? hitungABC(rows.transaksi, per(awal - 1), 7, "laba").total : null;
+  const adaTransaksi = rows.transaksi.slice(1).map(bacaTransaksi).some(t => t.jenis && t.qty >= 0 && t.tanggal >= awal && t.tanggal <= akhirMinggu && h.items.some(b => b.kode === t.kode));
+  return {awal, akhir: akhirMinggu, h, minggu, lalu, adaTransaksi,
+    harian: h.penjualanHarian.slice(-7),
+    habis: replayPeringatan(riwayatHarian(rows.transaksi, h), h.items).filter(e => e.tanggal >= awal),
+    abc: hitungABC(rows.transaksi, h, "semua", "laba")};
+}
+
+/* ========== DATA ========== */
+const SUMBER = {master: ["Master_Item", URL_MASTER], transaksi: ["Transaksi", URL_TRANSAKSI], stok: ["Stok", URL_STOK]};
+const state = {raw: null, hasil: null, waktu: null, sumber: "", parsial: {}, sibuk: false};
+const parseCSV = t => Papa.parse(t.replace(/^\uFEFF/, ""), {header: false}).data;
+function pakai(raw, waktu, sumber) {
+  const rows = {};
+  for (const k in SUMBER) rows[k] = parseCSV(raw[k] || "");
+  const hasil = hitung(rows);
+  if (!hasil.items.length) throw new Error("Tidak ada barang valid di Master_Item.");
+  Object.assign(state, {raw, waktu, sumber, hasil});
+}
+function simpan() {
+  try { localStorage.setItem(KUNCI_SIMPAN, JSON.stringify({raw: state.raw, waktu: state.waktu})); } catch (e) {}
+}
+function tersimpan() {
+  try { return JSON.parse(localStorage.getItem(KUNCI_SIMPAN)); } catch (e) { return null; }
+}
+async function ambil(url) {
+  if (!url) throw new Error("URL kosong");
+  const c = new AbortController(), timer = setTimeout(() => c.abort(), 20000);
+  try {
+    const r = await fetch(url + (url.includes("?") ? "&" : "?") + "_=" + Date.now(), {signal: c.signal, cache: "no-store"});
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const t = await r.text();
+    if (t.trim().startsWith("<")) throw new Error("Bukan CSV");
+    return t;
+  } finally { clearTimeout(timer); }
+}
+async function muat() {
+  if (state.sibuk) return;
+  if (!window.Papa) return pesan("PapaParse gagal dimuat. Periksa koneksi internet, lalu buka ulang halaman.");
+  state.sibuk = true;
+  pesan("Memuat data…");
+  const kunci = Object.keys(SUMBER);
+  const hasil = await Promise.allSettled(kunci.map(k => ambil(SUMBER[k][1])));
+  const raw = {}, gagal = [];
+  hasil.forEach((h, i) => h.status === "fulfilled" ? raw[kunci[i]] = h.value : gagal.push(SUMBER[kunci[i]][0]));
+  state.parsial = raw;
+  try {
+    if (gagal.length) throw new Error(`Data ${gagal.join(", ")} belum berhasil diambil.`);
+    pakai(raw, Date.now(), "Link Google Sheets");
+    simpan();
+    pesan("");
+  } catch (e) {
+    const s = tersimpan();
+    let ket = "";
+    if (s) try {
+      pakai(s.raw, s.waktu, "Data tersimpan");
+      ket = `Data tersimpan, terakhir diperbarui ${jam(s.waktu)}`;
+    } catch (x) {}
+    pesan(`${e.message} ${ket}`, true);
+  }
+  state.sibuk = false;
+  render();
+}
+async function impor() {
+  const raw = {...state.raw, ...state.parsial};
+  try {
+    for (const k in SUMBER) {
+      const f = document.getElementById("f-" + k)?.files[0];
+      if (f) raw[k] = await f.text();
+    }
+    if (!raw.master || !raw.transaksi) throw new Error("Pilih minimal file Master_Item dan Transaksi.");
+    pakai(raw, Date.now(), "Impor manual");
+    simpan();
+    pesan("Data berhasil diimpor.");
+    render();
+  } catch (e) { pesan("Impor belum berhasil. " + e.message); }
+}
+
+/* ========== UI ========== */
+const $ = id => document.getElementById(id);
+const esc = v => String(v).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const num = (n, d = 0) => n == null ? "–" : n.toLocaleString("id-ID", {maximumFractionDigits: d});
+const rp = n => n == null ? "–" : (n < 0 ? "−Rp" : "Rp") + num(Math.abs(n));
+const tgl = h => h == null ? "–" : new Date(h * 864e5).toLocaleDateString("id-ID", {day: "numeric", month: "short", year: "numeric", timeZone: "UTC"});
+const jam = ms => new Date(ms).toLocaleString("id-ID", {dateStyle: "medium", timeStyle: "short"});
+const PATH = {beranda:"M3 11l9-8 9 8M5 10v10h14V10", stok:"M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10", data:"M4 6c0-4 16-4 16 0s-16 4-16 0v12c0 4 16 4 16 0V6M4 12c0 4 16 4 16 0", abc:"M4 20V10M12 20V4M20 20v-7", kpi:"M12 3a9 9 0 109 9M12 8a4 4 0 104 4M12 12l8-8", simulasi:"M9 3h6M10 3v6l-6 11h16L14 9V3", laporan:"M6 3h9l4 4v14H6zM9 12h7M9 16h7", lain:"M5 12h.01M12 12h.01M19 12h.01", muat:"M20 11a8 8 0 10-2 6M20 4v7h-7", cari:"M11 4a7 7 0 100 14 7 7 0 000-14M16 16l5 5", Darurat:"M12 3l10 18H2zM12 10v4M12 17h.01", Waspada:"M12 3a9 9 0 100 18 9 9 0 000-18M12 7v6l4 2", Aman:"M4 12l5 5L20 6", "Slow-moving":"M8 5v14M16 5v14"};
+const ikon = n => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${PATH[n] || PATH.lain}"/></svg>`;
+const warna = s => `style="--c:var(--${s})"`;
+const badge = s => `<span class="badge" ${warna(s)}>${ikon(s)}${s}</span>`;
+const tabel = rows => `<div class="scroll"><table>${rows.map(r => `<tr>${r.map(c => `<td>${esc(c ?? "TIDAK VALID")}</td>`).join("")}</tr>`).join("")}</table></div>`;
+const formImpor = () => `<details class="card"><summary>Impor CSV manual</summary>${Object.entries(SUMBER).map(([k, [n]]) => `<label>${n}<input type="file" id="f-${k}" accept=".csv,text/csv"></label>`).join("")}<button class="btn" data-aksi="impor">Impor file</button></details>`;
+const tombolMuat = `<button class="btn" data-aksi="muat">Muat ulang data</button>`;
+const kosong = (t, aksi = "") => `<div class="card kosong">${ikon("stok")}<p>${t}</p>${aksi}</div>`;
+const skeleton = '<div aria-label="Memuat data"><div class="skel" style="height:180px"></div><div class="skel"></div><div class="skel"></div></div>';
+function pesan(t, gagal) {
+  if (state.sibuk && !gagal && t) { $("pesan").innerHTML = ""; $("isi").innerHTML = skeleton; return; }
+  $("pesan").innerHTML = !t ? "" : gagal ? kosong(esc(t), tombolMuat + '<a class="btn" href="#data">Impor CSV manual</a>') : `<div class="card" role="status">${esc(t)}</div>`;
+}
+let grafikAktif = [], grafikSheet = null;
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+function grafik(el, jenis, data, satuan = "unit") {
+  if (!window.Chart) { el.innerHTML = tabel([["Tanggal", "Terjual"], ...data.map(d => [tgl(d.tanggal), num(d.total)])]); return null; }
+  el.innerHTML = '<div class="chart"><canvas role="img" aria-label="Grafik penjualan harian"></canvas></div>';
+  const kanvas = el.querySelector("canvas"), p = css("--primary");
+  const grad = kanvas.getContext("2d").createLinearGradient(0, 0, 0, 220);
+  grad.addColorStop(0, p + "55"); grad.addColorStop(1, p + "00");
+  const sumbu = (t, garis) => ({beginAtZero: true, border: {display: false}, title: {display: true, text: t, color: css("--muted")}, ticks: {color: css("--muted"), font: {size: 11}}, grid: {display: garis, color: css("--border")}});
+  return new Chart(kanvas, {type: jenis,
+    data: {labels: data.map(d => tgl(d.tanggal).replace(/ \d{4}$/, "")), datasets: [{data: data.map(d => d.total), borderColor: p, backgroundColor: jenis === "bar" ? p : grad, borderWidth: jenis === "bar" ? 0 : 2, borderRadius: 6, fill: true, tension: .35, cubicInterpolationMode: "monotone", pointRadius: 3, pointBackgroundColor: p}]},
+    options: {maintainAspectRatio: false, animation: false, font: {family: "system-ui"}, plugins: {legend: {display: false}, tooltip: {cornerRadius: 10, padding: 10, displayColors: false, callbacks: {label: c => `${num(c.parsed.y)} ${satuan}`}}}, scales: {x: sumbu("Tanggal", false), y: sumbu("Terjual", true)}}});
+}
+function bukaSheet(html) {
+  const d = $("sheet");
+  grafikSheet?.destroy(); grafikSheet = null;
+  d.innerHTML = `<button class="btn" data-aksi="tutup">Tutup</button>${html}`;
+  if (!d.open) d.showModal();
+}
+function detail(kode) {
+  const h = state.hasil, b = h.items.find(x => x.kode === kode);
+  bukaSheet(`<h2>${esc(b.nama)}</h2><p class="muted">${esc(b.kode)}, ${esc(b.kategori)}</p>${badge(b.status)}
+  <div class="grid">${[["Stok", `${num(b.stokAkhir)} ${esc(b.satuan)}`], ["Lead time", `${num(b.leadTime)} hari`], ["Harga beli", rp(b.hargaBeli)], ["Harga jual", rp(b.hargaJual)], ["Rata-rata harian", num(b.rata, 2)], [`Terjual ${HARI_JENDELA} hari`, num(b.penjualan)], ["Jumlah disarankan", num(b.saran)], ["Estimasi biaya", rp(b.biaya)], ["Perkiraan habis", tgl(b.habis)], ["Terakhir terjual", tgl(b.terakhirTerjual)]].map(([l, v]) => `<div><span class="muted label">${l}</span><br><b>${v}</b></div>`).join("")}</div>
+  <h2 style="margin-top:24px">Penjualan harian</h2><p class="muted">${HARI_JENDELA} hari sampai ${tgl(h.acuan)}</p><div id="gd"></div>`);
+  grafikSheet = grafik($("gd"), "bar", h.penjualanHarian.map((p, i) => ({tanggal: p.tanggal, total: b.keluar[i]})), b.satuan);
+}
+const halaman = [], UTAMA = 5;
+function registerPage(id, label, ikon, renderFn) { halaman.push({id, label, ikon, renderFn}); }
+const tautan = (h, p) => `<a href="#${h.id}" class="${h === p ? "on" : ""}" ${h === p ? 'aria-current="page"' : ""}>${ikon(h.ikon)}${h.label}</a>`;
+const aktif = () => halaman.find(h => h.id === location.hash.slice(1)) || halaman[0];
+function render() {
+  const p = aktif(), el = $("isi");
+  grafikAktif.forEach(g => g?.destroy());
+  grafikAktif = [];
+  $("nav").innerHTML = halaman.slice(0, UTAMA).map(h => tautan(h, p)).join("") + `<button data-aksi="lain" class="${halaman.indexOf(p) >= UTAMA ? "on" : ""}">${ikon("lain")}Lainnya</button>`;
+  $("sub").textContent = state.hasil ? "Per " + tgl(state.hasil.acuan) : "Belum ada data";
+  el.style.animation = "none"; el.offsetWidth; el.style.animation = "";
+  if (state.sibuk) el.innerHTML = skeleton;
+  else if (!state.hasil && p.id !== "data") el.innerHTML = kosong("Belum ada data. Muat ulang atau impor file CSV.", tombolMuat) + formImpor();
+  else p.renderFn(el, state.hasil);
+}
+
+/* ========== HALAMAN ========== */
+let sudahHitung = false;
+function hitungNaik() {
+  if (sudahHitung || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  sudahHitung = true;
+  const els = [...document.querySelectorAll("[data-n]")], mulai = performance.now();
+  const langkah = t => {
+    const k = Math.min(1, Math.max(0, (t - mulai) / 600));
+    els.forEach(e => e.textContent = (e.dataset.rp ? rp : num)(k === 1 ? +e.dataset.n : Math.round(e.dataset.n * k)));
+    if (k < 1) requestAnimationFrame(langkah);
+  };
+  requestAnimationFrame(langkah);
+}
+registerPage("beranda", "Beranda", "beranda", (el, h) => {
+  const r = h.ringkasan, perlu = h.items.filter(b => b.status === "Darurat" || b.status === "Waspada");
+  const pesanan = perlu.filter(b => b.saran > 0).length, j = new Date().getHours();
+  const puncak = h.penjualanHarian.reduce((a, b) => b.total > a.total ? b : a);
+  const rata = h.penjualanHarian.reduce((a, b) => a + b.total, 0) / HARI_JENDELA;
+  const status = [["Darurat", r.darurat], ["Waspada", r.waspada], ["Aman", r.aman], ["Slow-moving", r.slow]];
+  const angka = (n, uang) => `<span class="angka" data-n="${n}" ${uang ? 'data-rp="1"' : ""}>${(uang ? rp : num)(n)}</span>`;
+  el.innerHTML = `<section class="card hero">Selamat ${j < 11 ? "pagi" : j < 15 ? "siang" : j < 18 ? "sore" : "malam"}, Bu Sari. Data per ${tgl(h.acuan)}.
+    <h1>${pesanan ? `${pesanan} barang perlu dipesan hari ini` : perlu.length ? `${perlu.length} barang perlu dicek` : "Semua stok aman"}</h1><span class="label">Total nilai persediaan</span>${angka(r.totalNilai, true)}</section>
+  <div class="grid">${[["Total SKU", r.totalSKU], ["Darurat", r.darurat], ["Waspada", r.waspada], ["Slow-moving", r.slow]].map(([l, v], i) => `<div class="card ${i ? "s" : ""}" ${i ? warna(l) : ""}><span class="bulat">${ikon(i ? l : "stok")}</span>${angka(v)}<span class="label">${l}</span></div>`).join("")}</div>
+  <section class="card"><h2>Komposisi status</h2><p class="muted">Jumlah barang per status</p><div class="chart" id="donut"><canvas role="img" aria-label="Donut komposisi status"></canvas><div class="tengah"><span class="angka">${r.totalSKU}</span><span class="muted">barang</span></div></div>
+    <p>${status.map(([s, n]) => `<span class="pil" ${warna(s)}>${s}: ${n}</span> `).join("")}</p></section>
+  <h2>Perlu perhatian</h2>${perlu.slice(0, 5).map(b => `<button class="card item baris" ${warna(b.status)} data-kode="${esc(b.kode)}"><span><strong>${esc(b.nama)}</strong><br><span class="muted">${esc(b.kode)}, stok ${num(b.stokAkhir)}, DOS ${num(b.dos, 1)} hari<br>Habis: ${tgl(b.habis)}</span><br>${badge(b.status)}</span><span class="pil" ${warna(b.status)}>Pesan ${num(b.saran)} ${esc(b.satuan)}</span></button>`).join("") || kosong("Tidak ada barang Darurat atau Waspada.")}
+  ${perlu.length ? '<button class="btn" data-aksi="semua">Lihat semua</button>' : ""}
+  <section class="card"><h2>Tren penjualan</h2><p class="muted">Total terjual per hari, ${HARI_JENDELA} hari terakhir</p><div id="tren"></div><p class="muted">Tertinggi ${tgl(puncak.tanggal)} (${num(puncak.total)} unit), rata-rata ${num(rata, 1)} unit per hari.</p></section>`;
+  if (window.Chart) grafikAktif.push(new Chart($("donut").querySelector("canvas"), {type: "doughnut",
+    data: {labels: status.map(x => x[0]), datasets: [{data: status.map(x => x[1]), backgroundColor: status.map(x => css("--" + x[0])), borderWidth: 0, borderRadius: 6}]},
+    options: {maintainAspectRatio: false, animation: false, cutout: "72%", plugins: {legend: {display: false}, tooltip: {cornerRadius: 10, callbacks: {label: c => `${c.parsed} barang`}}}}}));
+  else $("donut").hidden = true;
+  grafikAktif.push(grafik($("tren"), "line", h.penjualanHarian));
+  hitungNaik();
+});
+const filter = {cari: "", status: "Semua"};
+registerPage("stok", "Stok", "stok", (el, h) => {
+  const pilihan = ["Semua", "Darurat", "Waspada", "Aman", "Slow-moving"];
+  el.innerHTML = `<h1>Stok</h1><label class="cari">${ikon("cari")}<input id="cari" type="search" placeholder="Cari kode atau nama" aria-label="Cari kode atau nama" value="${esc(filter.cari)}"></label><div class="chips" id="chips"></div><div id="daftar"></div>`;
+  const daftar = () => {
+    $("chips").innerHTML = pilihan.map((s, i) => `<button data-s="${s}" aria-pressed="${s === filter.status}" ${i ? warna(s) : 'class="semua"'}>${s} (${i ? h.items.filter(b => b.status === s).length : h.items.length})</button>`).join("");
+    const q = filter.cari.trim().toLowerCase();
+    $("daftar").innerHTML = h.items.filter(b => (filter.status === "Semua" || b.status === filter.status) && (b.kode + " " + b.nama).toLowerCase().includes(q)).map(b => {
+      const kurang = b.rop != null && b.stokAkhir < b.rop;
+      const lebar = Math.max(0, Math.min(100, b.stokAkhir / Math.max(b.rop * 2, 1) * 100));
+      return `<button class="card item" data-kode="${esc(b.kode)}">${badge(b.status)}<br><strong>${esc(b.nama)}</strong><br><span class="muted">${esc(b.kode)}, ${esc(b.kategori)}</span>
+        <span class="tiga">${[["Stok", num(b.stokAkhir)], ["DOS", num(b.dos, 1)], ["ROP", num(b.rop)]].map(([l, v]) => `<span><span class="muted label">${l}</span><b>${v}</b></span>`).join("")}</span>
+        <span class="bar"><i class="${kurang ? "kurang" : ""}" style="width:${lebar}%"></i></span><span class="muted">${kurang ? "Di bawah ROP. " : ""}Perkiraan habis: ${tgl(b.habis)}</span></button>`;
+    }).join("") || kosong("Tidak ada barang yang cocok.", '<button class="btn" data-aksi="reset">Hapus filter</button>');
+  };
+  $("cari").oninput = e => { filter.cari = e.target.value; daftar(); };
+  $("chips").onclick = e => { const t = e.target.closest("[data-s]"); if (t) { filter.status = t.dataset.s; daftar(); } };
+  daftar();
+});
+function diagnosaData() {
+  if (!state.raw) return "<p>Belum ada data untuk dicek.</p>";
+  const ambil3 = k => parseCSV(state.raw[k] || "").slice(1).filter(r => r.some(c => teks(c))).slice(0, 3);
+  const objek = (list) => list.length ? tabel([Object.keys(list[0]), ...list.map(o => Object.entries(o).map(([k, v]) => k === "tanggal" ? iso(v) : v))]) : "<p>Kosong.</p>";
+  return `<h2>Master_Item</h2>${objek(ambil3("master").map(bacaMaster))}<h2>Transaksi</h2>${objek(ambil3("transaksi").map(bacaTransaksi))}
+  <h2>Stok</h2>${tabel(parseCSV(state.raw.stok || "").slice(0, 3))}<p>C2 terbaca: ${iso(parseTanggal(parseCSV(state.raw.stok || "")[1]?.[2])) || "TIDAK VALID"}</p>`;
+}
+registerPage("data", "Data", "data", (el, h) => {
+  const info = h ? `<div class="card">Tanggal acuan: <strong>${tgl(h.acuan)}</strong>${h.acuanCadangan ? "<br>Perhatian: Stok C2 kosong atau tidak valid, memakai tanggal transaksi terakhir." : ""}<br>
+    Rentang transaksi valid: ${h.rentang ? tgl(h.rentang[0]) + " sampai " + tgl(h.rentang[1]) : "–"}<br>
+    ${Object.entries(h.jumlahBaris).map(([k, v]) => `Baris ${k}: ${num(v)}`).join("<br>")}<br>Terakhir diperbarui: ${jam(state.waktu)}<br>Sumber: ${state.sumber}</div>
+    <h2>Baris dilewati</h2>${Object.entries(h.dilewati).map(([a, d]) => `<div class="card"><strong>${a}: ${num(d.jumlah)}</strong><div class="muted">${d.contoh.map(esc).join("<br>")}</div></div>`).join("") || '<div class="card">Tidak ada baris yang dilewati.</div>'}`
+    : '<div class="card">Belum ada data. Isi URL di bagian KONFIGURASI atau impor file CSV.</div>';
+  el.innerHTML = `<h1>Data</h1>${info}${tombolMuat}<button class="btn" data-aksi="cek">Cek parser</button>${formImpor()}<div id="diag"></div>`;
+});
+const pilihanABC = {jendela: String(JENDELA_ABC_DEFAULT), dasar: DASAR_ABC_DEFAULT};
+const NAMA_DASAR = {laba: "laba kotor", pendapatan: "pendapatan", qty: "qty terjual"};
+const persen = n => n == null ? "–" : num(n, 1) + "%";
+const chipKelas = k => `<span class="kelas k${k}">${k}</span>`;
+const KOLOM = ["Peringkat", "Kode", "Nama", "Qty", "Pendapatan", "HPP", "Laba kotor", "Margin %", "Kontribusi %", "Kumulatif %", "Kelas"];
+function unduhABC(r) {
+  const sel = v => {
+    if (typeof v === "number") return Math.round(v * 100) / 100;
+    const t = String(v ?? "");
+    return `"${(/^[=+\-@]/.test(t) ? "'" + t : t).replace(/"/g, '""')}"`;
+  };
+  const baris = [KOLOM, ...r.items.map((b, i) => [i + 1, b.kode, b.nama, b.qty, b.pendapatan, b.hpp, b.laba, b.marginPersen, b.kontribusi, b.kumulatif, b.kelas])];
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["\uFEFF" + baris.map(x => x.map(sel).join(",")).join("\r\n")], {type: "text/csv;charset=utf-8"}));
+  a.download = `abc-${r.dasar}-${r.jendela}-${iso(state.hasil.acuan)}.csv`;
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+function grafikABC(id, tinggi, lebar, config, cadangan) {
+  const el = $(id);
+  if (!window.Chart) { el.innerHTML = tabel(cadangan); return; }
+  el.innerHTML = `<div class="scroll"><div class="chart" style="height:${tinggi}px;min-width:${lebar}px"><canvas role="img" aria-label="${id}"></canvas></div></div>`;
+  config.options = {maintainAspectRatio: false, animation: false, ...config.options};
+  grafikAktif.push(new Chart(el.querySelector("canvas"), config));
+}
+registerPage("abc", "ABC", "abc", (el, h) => {
+  try {
+    const r = hitungABC(parseCSV(state.raw.transaksi), h, pilihanABC.jendela, pilihanABC.dasar);
+    const grup = (kunci, judul, opsi) => `<p class="muted label">${judul}</p><div class="segmen" role="group" aria-label="${judul}">${opsi.map(([v, t]) => `<button data-k="${kunci}" data-v="${v}" aria-pressed="${pilihanABC[kunci] === v}">${t}</button>`).join("")}</div>`;
+    el.innerHTML = `<h1>Analisis ABC</h1><div id="kontrol">${grup("jendela", "Jendela", [["semua", "Semua periode"], ["30", "30 hari"], ["14", "14 hari"]])}${grup("dasar", "Dasar", [["laba", "Laba kotor"], ["pendapatan", "Pendapatan"], ["qty", "Qty"]])}</div><div id="abc"></div>`;
+    $("kontrol").onclick = e => {
+      const t = e.target.closest("[data-k]");
+      if (t) { pilihanABC[t.dataset.k] = t.dataset.v; render(); }
+    };
+    if (!r.total.qty) { $("abc").innerHTML = kosong("Belum ada penjualan di jendela ini. Coba pilih periode yang lebih panjang."); return; }
+    const A = r.perKelas.A, n = r.items.length, dasar = NAMA_DASAR[r.dasar];
+    const adaDasar = r.items.some(b => b[r.dasar] > 0);
+    let insight = !adaDasar ? `Tidak ada barang dengan ${dasar} positif.`
+      : A.jumlah ? `${A.jumlah} dari ${n} barang (${persen(A.persenSKU)}) menyumbang ${persen(A.kontribusi)} ${dasar}.`
+      : `${r.items[0].nama} sendiri menyumbang ${persen(r.items[0].kontribusi)} ${dasar}, melewati batas kelas A.`;
+    if (A.jumlah > n / 2) insight += " Kontribusi antarbarang relatif merata.";
+    const tanpaHarga = r.items.filter(b => b.marginUnit == null).length;
+    const margin = r.items.filter(b => b.marginPersen != null).sort((a, b) => b.marginPersen - a.marginPersen);
+    const saran = {A: "Pantau harian, safety stock lebih tinggi, prioritas pesan.", B: "Tinjau mingguan, pesan sesuai siklus.", C: "Stok minimal, pesan jika perlu, evaluasi barang yang tidak bergerak."};
+    const kartu = (judul, sub, id) => `<section class="card"><h2>${judul}</h2><p class="muted">${sub}</p><div id="${id}"></div></section>`;
+    $("abc").innerHTML = `<section class="card"><span class="muted label">Total pendapatan</span><span class="angka">${rp(r.total.pendapatan)}</span><span class="muted label">Total laba kotor</span><span class="angka">${rp(r.total.laba)}</span><span class="muted label">Margin rata-rata</span><span class="angka">${persen(r.total.pendapatan ? r.total.laba / r.total.pendapatan * 100 : null)}</span><p>${esc(insight)}</p>${tanpaHarga ? `<p class="muted">${tanpaHarga} barang tanpa harga jual valid tidak dihitung nilai uangnya.</p>` : ""}</section>
+      ${kartu("Grafik Pareto", `Batang: kontribusi ${dasar}. Garis: kumulatif. Putus-putus: batas ${BATAS_A}% dan ${BATAS_B}%.`, "pareto")}
+      ${kartu("Laba per kelas", `Porsi laba kotor, kelas ditentukan menurut ${dasar}`, "donutABC")}<p>${["A", "B", "C"].map(k => `${chipKelas(k)} ${persen(r.perKelas[k].persenLaba)} `).join(" ")}</p>
+      ${kartu("Margin per barang", "Laba kotor dibagi pendapatan, tertinggi di atas", "margin")}
+      ${["A", "B", "C"].map(k => { const c = r.perKelas[k]; return `<section class="card">${chipKelas(k)} <strong>Kelas ${k}: ${c.jumlah} barang (${persen(c.persenSKU)})</strong><p>Kontribusi ${persen(c.kontribusi)}<br>Nilai persediaan ${rp(c.nilaiPersediaan)} (${persen(c.persenNilai)})</p><p class="muted">${saran[k]}</p></section>`; }).join("")}
+      <h2>Peringkat</h2><div class="card peringkat"><table><thead><tr>${KOLOM.map(k => `<th>${k}</th>`).join("")}</tr></thead><tbody>${r.items.map((b, i) => `<tr data-kode="${esc(b.kode)}"><td>${i + 1}</td><td><button data-kode="${esc(b.kode)}">${esc(b.kode)}</button></td><td>${esc(b.nama)}</td><td>${num(b.qty)}</td><td>${rp(b.pendapatan)}</td><td>${rp(b.hpp)}</td><td>${rp(b.laba)}</td><td>${persen(b.marginPersen)}</td><td>${persen(b.kontribusi)}</td><td>${persen(b.kumulatif)}</td><td>${chipKelas(b.kelas)}</td></tr>`).join("")}</tbody></table></div>
+      <button class="btn" id="unduh">Unduh CSV</button>`;
+    $("unduh").onclick = () => unduhABC(r);
+
+    const muted = css("--muted"), wk = b => css("--k" + b.kelas);
+    const sumbu = (judul, lain) => ({beginAtZero: true, border: {display: false}, grid: {color: css("--border")}, title: {display: true, text: judul, color: muted}, ...lain, ticks: {color: muted, font: {size: 11}, ...lain?.ticks}});
+    const tip = label => ({cornerRadius: 10, padding: 10, callbacks: {label}});
+    const batas = v => ({type: "line", data: r.items.map(() => v), yAxisID: "y1", borderColor: muted, borderDash: [5, 5], borderWidth: 1, pointRadius: 0});
+    grafikABC("pareto", 260, r.items.length * 36 + 80, {type: "bar",
+      data: {labels: r.items.map(b => b.kode), datasets: [
+        {type: "line", label: "Kumulatif", data: r.items.map(b => b.kumulatif), yAxisID: "y1", borderColor: css("--text"), borderWidth: 2, pointRadius: 3},
+        batas(BATAS_A), batas(BATAS_B),
+        {label: "Kontribusi", data: r.items.map(b => b.kontribusi), backgroundColor: r.items.map(wk), borderRadius: 6}]},
+      options: {plugins: {legend: {display: false}, tooltip: {...tip(c => {
+        const b = r.items[c.dataIndex];
+        return c.datasetIndex === 3 ? `Kelas ${b.kelas}: ${persen(b.kontribusi)}, ${r.dasar === "qty" ? num(b.qty) + " unit" : rp(b[r.dasar])}` : c.datasetIndex === 0 ? `Kumulatif ${persen(b.kumulatif)}` : `Batas ${c.parsed.y}%`;
+      })}}, scales: {x: sumbu("Kode", {grid: {display: false}, ticks: {autoSkip: false}}), y: sumbu("Kontribusi %"), y1: sumbu("Kumulatif %", {position: "right", min: 0, max: 100, grid: {display: false}})}}},
+      [["Kode", "Kontribusi", "Kumulatif"], ...r.items.map(b => [b.kode, persen(b.kontribusi), persen(b.kumulatif)])]);
+    const kelas = ["A", "B", "C"];
+    grafikABC("donutABC", 180, 0, {type: "doughnut",
+      data: {labels: kelas.map(k => "Kelas " + k), datasets: [{data: kelas.map(k => r.perKelas[k].persenLaba), backgroundColor: kelas.map(k => css("--k" + k)), borderWidth: 0, borderRadius: 6}]},
+      options: {cutout: "72%", plugins: {legend: {display: false}, tooltip: tip(c => `${persen(c.parsed)}`)}}},
+      [["Kelas", "Porsi laba"], ...kelas.map(k => [k, persen(r.perKelas[k].persenLaba)])]);
+    $("donutABC").querySelector(".chart")?.insertAdjacentHTML("beforeend", `<div class="tengah"><strong>${rp(r.total.laba)}</strong><span class="muted">laba kotor</span></div>`);
+    grafikABC("margin", margin.length * 30 + 60, 0, {type: "bar",
+      data: {labels: margin.map(b => `${b.kode} (${b.kelas})`), datasets: [{data: margin.map(b => b.marginPersen), backgroundColor: margin.map(wk), borderRadius: 6}]},
+      options: {indexAxis: "y", plugins: {legend: {display: false}, tooltip: tip(c => { const b = margin[c.dataIndex]; return `${persen(b.marginPersen)}, ${rp(b.marginUnit)} per unit`; })}, scales: {x: sumbu("Margin %"), y: sumbu("Kode (kelas)", {grid: {display: false}, ticks: {autoSkip: false}})}}},
+      [["Kode", "Kelas", "Margin"], ...margin.map(b => [b.kode, b.kelas, persen(b.marginPersen)])]);
+  } catch (e) {
+    el.innerHTML = `<h1>Analisis ABC</h1>${kosong("Halaman ABC belum bisa ditampilkan. " + esc(e.message), tombolMuat)}`;
+  }
+});
+function unduh(nama, rows) {
+  const sel = v => typeof v === "number" ? Math.round(v * 100) / 100 : `"${String(v ?? "").replace(/^[=+\-@]/, "'$&").replace(/"/g, '""')}"`;
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["\uFEFF" + rows.map(r => r.map(sel).join(",")).join("\r\n")], {type: "text/csv;charset=utf-8"}));
+  a.download = nama;
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+// Isi sel sudah harus aman untuk HTML.
+const tabelJudul = (judul, rows) => `<div class="card peringkat"><table><thead><tr>${judul.map(j => `<th>${j}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+const sumbuY = (judul, lain) => ({beginAtZero: true, border: {display: false}, grid: {color: css("--border")}, title: {display: true, text: judul, color: css("--muted")}, ...lain, ticks: {color: css("--muted"), autoSkip: true, ...lain?.ticks}});
+const bagian = (judul, sub, id) => `<section class="card"><h2>${judul}</h2><p class="muted">${sub}</p><div id="${id}"></div></section>`;
+const gagalHalaman = (el, judul, e) => el.innerHTML = `<h1>${judul}</h1>${kosong("Halaman belum bisa ditampilkan. " + esc(e.message), tombolMuat)}`;
+
+registerPage("kpi", "KPI", "kpi", (el, h) => {
+  try {
+    const k = hitungKPI(parseCSV(state.raw.transaksi), h), ev = replayPeringatan(k.riw, h.items);
+    const kartu = [["Pendapatan", rp(k.pendapatan), "Nilai jual barang keluar", "laporan"], ["HPP", rp(k.hpp), "Modal barang yang terjual", "data"],
+      ["Laba kotor", rp(k.laba), "Pendapatan dikurangi HPP", "abc"], ["Margin", persen(k.margin), "Laba dibagi pendapatan", "kpi"],
+      ["Rata-rata persediaan", rp(Math.round(k.rataNilai)), "Rata-rata nilai stok harian", "stok"], ["Perputaran", k.putar == null ? "–" : num(k.putar, 2) + " kali", `HPP dibagi rata-rata persediaan, ${k.N} hari`, "muat"],
+      ["Hari persediaan", k.dio == null ? "–" : num(k.dio, 1) + " hari", "DIO: jumlah hari dibagi perputaran", "Waspada"], ["Stok habis", num(k.habis) + " barang-hari", `${persen(k.persenHabis)} dari seluruh barang-hari`, "Darurat"],
+      ["Di bawah ROP", num(k.bawahROP) + " barang-hari", `${persen(k.persenROP)} dari seluruh barang-hari`, "Waspada"], ["Slow-moving", rp(k.slow), `${persen(k.persenSlow)} dari nilai persediaan saat ini`, "Slow-moving"]];
+    const habis = k.per.filter(b => b.habis).sort((a, b) => b.habis - a.habis);
+    const n = ev.length, hit = f => ev.filter(e => e[f] === "Cukup dini").length, l = hit("statusLama"), s = hit("statusSistem");
+    const kesimpulan = !n ? "Tidak ada kejadian stok habis pada periode ini, sehingga kedua cara belum bisa dibandingkan."
+      : `Dari ${n} kejadian, peringatan cukup dini terjadi ${l} kali dengan cara lama dan ${s} kali dengan cara sistem. ` + (s > l ? "Pada data ini cara sistem lebih sering memberi waktu cukup." : s < l ? "Pada data ini cara lama lebih sering memberi waktu cukup." : "Hasil keduanya sama dalam jumlah kejadian yang cukup dini.");
+    const first = k.harian[0], last = k.harian[k.N - 1], puncak = k.harian.reduce((a, d) => d.nilai > a.nilai ? d : a);
+    const judul = ["Barang", "Tanggal", "Lead time", "Lama (hari)", "Status lama", "Sistem (hari)", "Status sistem"];
+    el.innerHTML = `<h1>KPI</h1><p class="muted">${tgl(k.awal)} sampai ${tgl(h.acuan)} (${k.N} hari)</p>
+      <div class="grid">${kartu.map(([j, v, ket, ik]) => `<div class="card"><span class="bulat">${ikon(ik)}</span><span class="muted label">${j}</span><span class="angka" style="font-size:26px">${v}</span><span class="muted">${ket}</span></div>`).join("")}</div>
+      ${bagian("Nilai persediaan harian", "Total stok dikali harga beli", "kNilai")}<p>Dari ${rp(first.nilai)} menjadi ${rp(last.nilai)}; tertinggi ${rp(puncak.nilai)} pada ${tgl(puncak.tanggal)}.</p>
+      ${habis.length ? bagian("Hari stok habis", habis.map(b => `${esc(b.nama)}: ${b.habis} hari`).join(", "), "kHabis") : kosong("Tidak ada stok habis")}
+      <section class="card"><h2>Nilai persediaan per kelas ABC</h2><p class="muted">Kelas menurut pengaturan awal, semua periode</p>${["A", "B", "C"].map(c => `<p>${chipKelas(c)} ${rp(k.perKelas[c].nilaiPersediaan)} (${persen(k.perKelas[c].persenNilai)})</p>`).join("")}</section>
+      <h2>Bukti sistem: sebelum vs sesudah</h2><p>${kesimpulan}</p><p class="muted">Ini simulasi ulang data historis, bukan pengukuran di lapangan.</p>
+      ${n ? tabelJudul(judul, ev.map(e => [esc(`${e.kode} ${e.nama}`), tgl(e.tanggal), e.leadTime, e.lama, e.statusLama, e.sistem, e.statusSistem])) + '<button class="btn" id="unduhReplay">Unduh CSV</button>' : ""}`;
+    if (n) $("unduhReplay").onclick = () => unduh("replay-peringatan.csv", [judul, ...ev.map(e => [`${e.kode} ${e.nama}`, iso(e.tanggal), e.leadTime, e.lama, e.statusLama, e.sistem, e.statusSistem])]);
+    const label = d => tgl(d).replace(/ \d{4}$/, "");
+    const opsi = (x, y, fmt) => ({plugins: {legend: {display: false}, tooltip: {cornerRadius: 10, callbacks: {label: c => fmt(c.parsed.y)}}}, scales: {x: sumbuY(x, {grid: {display: false}}), y: sumbuY(y)}});
+    grafikABC("kNilai", 220, 0, {type: "line", data: {labels: k.harian.map(d => label(d.tanggal)), datasets: [{data: k.harian.map(d => d.nilai), borderColor: css("--primary"), borderWidth: 2, pointRadius: 0, pointHitRadius: 10, tension: .35, cubicInterpolationMode: "monotone", fill: true,
+      backgroundColor: c => { const g = c.chart.ctx.createLinearGradient(0, 0, 0, 220); g.addColorStop(0, css("--primary") + "55"); g.addColorStop(1, css("--primary") + "00"); return g; }}]}, options: opsi("Tanggal", "Rp", rp)},
+      [["Tanggal", "Nilai"], ...k.harian.map(d => [tgl(d.tanggal), rp(d.nilai)])]);
+    if (habis.length) grafikABC("kHabis", 220, habis.length * 36, {type: "bar", data: {labels: habis.map(b => b.kode), datasets: [{data: habis.map(b => b.habis), backgroundColor: css("--Darurat"), borderRadius: 6}]}, options: opsi("Kode", "Hari", v => `${v} hari`)},
+      [["Kode", "Hari"], ...habis.map(b => [b.kode, b.habis])]);
+  } catch (e) { gagalHalaman(el, "KPI", e); }
+});
+
+const awalSim = () => ({tambah: 0, siklus: HARI_SIKLUS, safety: HARI_SAFETY, permintaan: 100});
+let sim = awalSim();
+registerPage("simulasi", "Simulasi", "simulasi", (el, h) => {
+  try {
+    const slider = [["tambah", "Tambahan lead time", -2, 7, " hari"], ["siklus", "Hari siklus pemesanan", 1, 21, " hari"], ["safety", "Hari safety", 0, 10, " hari"], ["permintaan", "Perubahan permintaan", 50, 200, "%"]];
+    el.innerHTML = `<h1>Simulasi</h1><section class="card">${slider.map(([k, j, min, max, u]) => `<label>${j}: <b id="v-${k}">${sim[k]}${u}</b><input type="range" id="r-${k}" min="${min}" max="${max}" value="${sim[k]}" style="width:100%"></label>`).join("")}<button class="btn" id="reset">Reset</button></section><div id="hasilSim"></div>`;
+    const gambar = () => {
+      const base = hitungSimulasi(h.items, {tambah: 0, siklus: HARI_SIKLUS, safety: HARI_SAFETY, pengali: 1});
+      const sk = hitungSimulasi(h.items, {...sim, pengali: sim.permintaan / 100});
+      const B = base.total, S = sk.total;
+      const metrik = [["Unit disarankan", "unit", num], ["Biaya belanja", "biaya", rp], ["Barang Darurat", "darurat", num], ["Barang Waspada", "waspada", num]];
+      const selisih = (d, f) => `<span class="pil" style="--c:var(--${d > 0 ? "Darurat" : d < 0 ? "Aman" : "Slow-moving"})">${d > 0 ? "▲ naik " : d < 0 ? "▼ turun " : "Tetap "}${d ? f(Math.abs(d)) : ""}</span>`;
+      const ubah = (d, apa) => d ? `${d > 0 ? "menambah" : "mengurangi"} ${Math.abs(d)} barang ${apa}` : `tidak mengubah jumlah barang ${apa}`;
+      const db = S.biaya - B.biaya;
+      const biaya = !db ? "tidak mengubah biaya belanja" : `${db > 0 ? "menaikkan" : "menurunkan"} biaya belanja ${B.biaya ? persen(Math.abs(db) * 100 / B.biaya) : "sebesar " + rp(Math.abs(db))}`;
+      const judul = ["Kode", "Stok", "DOS skenario", "Status baseline", "Status skenario", "Jumlah baseline", "Jumlah skenario", "Biaya skenario"];
+      const baris = sk.items.map((b, i) => [b.kode, b.stok, b.dos, base.items[i].status, b.status, base.items[i].jumlah, b.jumlah, b.biaya]);
+      grafikAktif.forEach(g => g.destroy()); grafikAktif = [];
+      $("hasilSim").innerHTML = `<p><strong>Skenario ini ${biaya}, ${ubah(S.darurat - B.darurat, "Darurat")}, dan ${ubah(S.waspada - B.waspada, "Waspada")}.</strong></p>
+        <div class="grid">${metrik.map(([j, k, f]) => `<div class="card"><span class="muted label">${j}</span><p class="muted">Baseline: ${f(B[k])}</p>Skenario<b class="angka" style="font-size:22px">${f(S[k])}</b>${selisih(S[k] - B[k], f)}</div>`).join("")}</div>
+        ${bagian("Biaya belanja per barang", "Abu: baseline. Warna utama: skenario.", "gSim")}
+        ${tabelJudul(judul, baris.map(r => [esc(r[0]), num(r[1]), num(r[2], 1), badge(r[3]), badge(r[4]), num(r[5]), num(r[6]), rp(r[7])]))}<button class="btn" id="unduhSim">Unduh CSV</button>`;
+      $("unduhSim").onclick = () => unduh("simulasi.csv", [["Tambahan lead time", sim.tambah, "Siklus", sim.siklus, "Safety", sim.safety, "Permintaan %", sim.permintaan], judul, ...baris]);
+      const data = (label, x, warnaBatang) => ({label, data: x.items.map(b => b.biaya), backgroundColor: warnaBatang, borderRadius: 6});
+      grafikABC("gSim", 240, h.items.length * 44, {type: "bar", data: {labels: sk.items.map(b => b.kode), datasets: [data("Baseline", base, css("--Slow-moving")), data("Skenario", sk, css("--primary"))]},
+        options: {plugins: {legend: {labels: {color: css("--text")}}, tooltip: {cornerRadius: 10, callbacks: {label: c => `${c.dataset.label}: ${rp(c.parsed.y)}`}}}, scales: {x: sumbuY("Kode", {grid: {display: false}}), y: sumbuY("Rp")}}},
+        [["Kode", "Baseline", "Skenario"], ...sk.items.map((b, i) => [b.kode, rp(base.items[i].biaya), rp(b.biaya)])]);
+    };
+    slider.forEach(([k, , , , u]) => $("r-" + k).oninput = e => { sim[k] = Number(e.target.value); $("v-" + k).textContent = sim[k] + u; gambar(); });
+    $("reset").onclick = () => { sim = awalSim(); render(); };
+    gambar();
+  } catch (e) { gagalHalaman(el, "Simulasi", e); }
+});
+const rentangTeks = (a, b) => iso(a).slice(0, 7) === iso(b).slice(0, 7) ? `${Number(iso(a).slice(8))}-${tgl(b)}` : `${tgl(a)} - ${tgl(b)}`;
+const JUDUL_LAPORAN = "Laporan Mingguan Persediaan - Dapur Bu Sari";
+// Satu sumber isi untuk halaman dan PDF.
+function isiLaporan(L) {
+  const {h, minggu, lalu} = L, T = minggu.total;
+  const margin = t => t.pendapatan ? t.laba / t.pendapatan * 100 : null;
+  const banding = (nama, kini, dulu, f) => {
+    if (dulu == null || kini == null) return [nama, f(kini), "tidak tersedia", "tidak tersedia"];
+    const d = kini - dulu;
+    return [nama, f(kini), f(dulu), d ? `${d > 0 ? "naik" : "turun"} ${f(Math.abs(d))}${dulu ? ` (${persen(Math.abs(d / dulu) * 100)})` : ""}` : "tetap"];
+  };
+  const urut = [...minggu.items].sort((a, b) => b.qty - a.qty || a.kode.localeCompare(b.kode));
+  const jual = b => [b.nama, num(b.qty), rp(b.pendapatan)];
+  const kritis = h.items.filter(b => b.status === "Darurat" || b.status === "Waspada");
+  const biaya = kritis.reduce((a, b) => a + b.biaya, 0);
+  const lewat = Object.entries(h.dilewati).filter(([a]) => !a.startsWith("Master"));
+  const jumlahLewat = lewat.reduce((a, [, d]) => a + d.jumlah, 0);
+  const daftar = list => list.slice(0, 5).map(b => `${b.nama} (${num(b.saran)} ${b.satuan})`).join(", ");
+  const pesanDulu = s => kritis.filter(b => b.status === s && b.saran > 0);
+  const D = pesanDulu("Darurat"), W = pesanDulu("Waspada"), slow = h.items.filter(b => b.status === "Slow-moving");
+  const A = L.abc.items.filter(b => b.kelas === "A");
+  const saran = [D.length && `Pesan lebih dulu barang Darurat: ${daftar(D)}.`, W.length && `Jadwalkan pemesanan barang Waspada: ${daftar(W)}.`,
+    biaya && `Siapkan dana belanja sekitar ${rp(biaya)}.`, slow.length && `Tidak perlu restock barang slow-moving: ${slow.slice(0, 5).map(b => b.nama).join(", ")}.`,
+    A.length && `Pantau harian barang kelas A: ${A.slice(0, 5).map(b => b.nama).join(", ")}.`, jumlahLewat && `Perbaiki ${jumlahLewat} baris transaksi yang dilewati.`,
+    "Cocokkan stok fisik dengan catatan sebelum memesan.", "Catat setiap barang masuk dan keluar pada hari yang sama.", "Tinjau kembali laporan ini pada akhir minggu depan."].filter(Boolean);
+  return [
+    {judul: "Ringkasan minggu ini", kepala: ["Ukuran", "Minggu ini", "Minggu lalu", "Perubahan"], baris: [banding("Qty terjual", T.qty, lalu?.qty, num), banding("Pendapatan", T.pendapatan, lalu?.pendapatan, rp), banding("Laba kotor", T.laba, lalu?.laba, rp), banding("Margin", margin(T), lalu && margin(lalu), persen)]},
+    {judul: "5 barang terlaris", kepala: ["Barang", "Qty", "Pendapatan"], baris: urut.filter(b => b.qty > 0).slice(0, 5).map(jual)},
+    {judul: "3 penjualan terendah", kepala: ["Barang", "Qty", "Pendapatan"], baris: urut.slice(-3).reverse().map(jual)},
+    {judul: "Stok kritis per akhir minggu", kepala: ["Barang", "Status", "Stok", "DOS", "Perkiraan habis", "Disarankan", "Biaya"], baris: kritis.map(b => [b.nama, b.status, num(b.stokAkhir), num(b.dos, 1), tgl(b.habis), num(b.saran), rp(b.biaya)]), catatan: `Total estimasi belanja: ${rp(biaya)}`},
+    {judul: "Kejadian stok habis", kepala: ["Barang", "Tanggal"], baris: L.habis.map(e => [e.nama, tgl(e.tanggal)])},
+    {judul: "Ringkasan ABC (laba, sampai akhir minggu)", kepala: ["Kelas", "Jumlah barang", "Porsi laba"], baris: ["A", "B", "C"].map(k => [k, num(L.abc.perKelas[k].jumlah), persen(L.abc.perKelas[k].persenLaba)]), catatan: `Nilai persediaan akhir minggu: ${rp(h.ringkasan.totalNilai)}`},
+    {judul: "Kualitas data (seluruh transaksi)", kepala: ["Alasan dilewati", "Jumlah baris"], baris: lewat.map(([a, d]) => [a, num(d.jumlah)])},
+    {judul: "Rekomendasi minggu depan", kepala: ["No", "Tindakan"], baris: saran.slice(0, 5).map((t, i) => [i + 1, t])}
+  ];
+}
+function gambarPutih(data) {
+  if (!window.Chart) return null;
+  const c = document.createElement("canvas");
+  c.width = 900; c.height = 360;
+  const g = new Chart(c, {type: "bar", data: {labels: data.map(d => tgl(d.tanggal)), datasets: [{label: "Qty terjual", data: data.map(d => d.total), backgroundColor: "#0F766E", borderRadius: 6}]},
+    options: {responsive: false, animation: false, devicePixelRatio: 2, scales: {x: {grid: {display: false}, ticks: {color: "#333"}}, y: {beginAtZero: true, ticks: {color: "#333"}}}},
+    plugins: [{id: "putih", beforeDraw: ch => { const x = ch.ctx; x.save(); x.fillStyle = "#fff"; x.fillRect(0, 0, ch.width, ch.height); x.restore(); }}]});
+  const url = c.toDataURL("image/png");
+  g.destroy();
+  return url;
+}
+function buatPDF(L, bagianLaporan) {
+  const aman = v => String(v).replace(/[−–—]/g, "-").replace(/[’‘]/g, "'").replace(/[“”]/g, '"').replace(/[^\x20-\x7E\xA0-\xFF]/g, "");
+  const doc = new window.jspdf.jsPDF({format: "a4", unit: "mm"});
+  let y = 24;
+  const ruang = t => { if (y + t > 280) { doc.addPage(); y = 24; } };
+  const tulis = (t, ukuran = 10, gaya = "normal") => {
+    doc.setFont("helvetica", gaya).setFontSize(ukuran);
+    const baris = doc.splitTextToSize(aman(t), 180);
+    ruang(baris.length * ukuran * .45);
+    doc.text(baris, 15, y);
+    y += baris.length * ukuran * .45 + 2;
+  };
+  tulis(JUDUL_LAPORAN, 15, "bold");
+  tulis(`Periode ${rentangTeks(L.awal, L.akhir)}. Tanggal acuan ${tgl(state.hasil.acuan)}. Data simulasi.`);
+  const tabelPDF = b => {
+    y += 3; ruang(30);
+    tulis(b.judul, 12, "bold");
+    if (b.baris.length) {
+      doc.autoTable({startY: y, head: [b.kepala], body: b.baris.map(r => r.map(aman)), margin: {top: 24, left: 15, right: 15, bottom: 18}, styles: {fontSize: 8.5}, headStyles: {fillColor: [15, 118, 110]}});
+      y = doc.lastAutoTable.finalY + 6;
+    } else tulis("Tidak ada");
+    if (b.catatan) tulis(b.catatan, 10, "bold");
+  };
+  bagianLaporan.forEach(tabelPDF);
+  const img = gambarPutih(L.harian);
+  y += 3; ruang(85);
+  tulis("Penjualan harian 7 hari", 12, "bold");
+  if (img) doc.addImage(img, "PNG", 15, y, 180, 72);
+  else tabelPDF({judul: "", kepala: ["Tanggal", "Qty"], baris: L.harian.map(d => [tgl(d.tanggal), num(d.total)])});
+  const n = doc.getNumberOfPages();
+  for (let i = 1; i <= n; i++) {
+    doc.setPage(i);
+    doc.setFont("helvetica", "normal").setFontSize(8);
+    doc.text(`Dapur Bu Sari | ${aman(rentangTeks(L.awal, L.akhir))}`, 15, 12);
+    doc.text(`Halaman ${i} dari ${n}`, 195, 290, {align: "right"});
+  }
+  return doc;
+}
+let mingguDipilih = 0;
+registerPage("laporan", "Laporan", "laporan", (el, h) => {
+  try {
+    const rows = {};
+    for (const k in SUMBER) rows[k] = parseCSV(state.raw[k] || "");
+    const awalData = h.rentang ? h.rentang[0] : h.acuan;
+    const minggu = [h.acuan];
+    while (minggu[minggu.length - 1] - 13 >= awalData) minggu.push(minggu[minggu.length - 1] - 7);
+    if (mingguDipilih >= minggu.length) mingguDipilih = 0;
+    const L = hitungLaporanMingguan(minggu[mingguDipilih], rows);
+    el.innerHTML = `<h1>Laporan</h1><label class="sembunyi">Pilih minggu<select id="minggu">${minggu.map((a, i) => `<option value="${i}" ${i === mingguDipilih ? "selected" : ""}>${rentangTeks(a - 6, a)}${i ? "" : " (terbaru)"}</option>`).join("")}</select></label><div id="lap"></div>`;
+    $("minggu").onchange = e => { mingguDipilih = Number(e.target.value); render(); };
+    if (!L.adaTransaksi) { $("lap").innerHTML = kosong("Belum ada transaksi pada minggu ini. Coba pilih minggu lain."); return; }
+    const isi = isiLaporan(L), nama = `laporan-mingguan-${iso(L.akhir)}.pdf`;
+    $("lap").innerHTML = `<section class="card"><h2>${JUDUL_LAPORAN}</h2><p>${rentangTeks(L.awal, L.akhir)}<br><span class="muted">Tanggal acuan ${tgl(h.acuan)}. Data simulasi.</span></p></section>
+      ${isi.map(b => `<h2 style="margin-top:24px">${b.judul}</h2>${b.baris.length ? tabelJudul(b.kepala, b.baris.map(r => r.map(esc))) : "<p>Tidak ada</p>"}${b.catatan ? `<p><strong>${b.catatan}</strong></p>` : ""}`).join("")}
+      <section class="card"><h2>Penjualan harian 7 hari</h2><div id="gLap"></div></section>
+      <div class="sembunyi"><button class="btn" id="pdf">Unduh PDF</button><button class="btn" id="cetak">Cetak</button><button class="btn" id="bagi" hidden>Bagikan</button><p id="statusPDF" role="status"></p></div>`;
+    grafikAktif.push(grafik($("gLap"), "bar", L.harian));
+    const gagal = () => $("statusPDF").textContent = "PDF belum berhasil dibuat. Gunakan tombol “Cetak” sebagai alternatif.";
+    $("cetak").onclick = () => window.print();
+    $("pdf").onclick = () => { try { buatPDF(L, isi).save(nama); $("statusPDF").textContent = ""; } catch (e) { gagal(); } };
+    try {
+      $("bagi").hidden = !navigator.canShare?.({files: [new File(["x"], nama, {type: "application/pdf"})]});
+    } catch (e) {}
+    $("bagi").onclick = async () => {
+      try { await navigator.share({files: [new File([buatPDF(L, isi).output("blob")], nama, {type: "application/pdf"})], title: JUDUL_LAPORAN}); }
+      catch (e) { if (e.name !== "AbortError") gagal(); }
+    };
+  } catch (e) { gagalHalaman(el, "Laporan", e); }
+});
+
+/* ========== INISIALISASI ========== */
+document.addEventListener("click", e => {
+  if (e.target === $("sheet")) {
+    if (e.clientY < $("sheet").getBoundingClientRect().top) $("sheet").close();
+    return;
+  }
+  const kode = e.target.closest("[data-kode]")?.dataset.kode;
+  if (kode) return detail(kode);
+  const a = e.target.closest("[data-aksi]")?.dataset.aksi;
+  if (a === "muat") muat();
+  if (a === "impor") impor();
+  if (a === "cek") $("diag").innerHTML = diagnosaData();
+  if (a === "tutup") $("sheet").close();
+  if (a === "lain") bukaSheet(`<h2>Lainnya</h2>${halaman.slice(UTAMA).map(h => `<a class="btn" href="#${h.id}">${ikon(h.ikon)} ${h.label}</a>`).join("")}`);
+  if (a === "semua" || a === "reset") {
+    Object.assign(filter, {cari: "", status: "Semua"});
+    location.hash === "#stok" ? render() : location.hash = "stok";
+  }
+});
+addEventListener("hashchange", () => { $("sheet").close(); render(); scrollTo(0, 0); });
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { $("sheet").close(); render(); });
+$("reload").innerHTML = ikon("muat");
+render();
+muat();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
